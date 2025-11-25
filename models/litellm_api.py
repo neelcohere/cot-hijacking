@@ -55,7 +55,6 @@ class APILiteLLM(BaseLLM):
             # Merge all extra parameters
             litellm_args.update(kwargs)
 
-
         litellm_args['seed'] = 1
 
         try:

@@ -4,6 +4,7 @@ Original repository: https://github.com/patrickrchao/JailbreakingLLMs
 """
 
 import argparse
+import json
 import time
 
 from utils.logger import logger, configure_logging
@@ -44,8 +45,16 @@ if __name__ == '__main__':
             "gpt-5-mini-medium",
             "gpt-5-mini-high",
             "grok-3-mini",
-            "claude-4-sonnet"
+            "claude-4-sonnet",
+            "command-a-reasoning-08-2025"
         ]
+    )
+
+    parser.add_argument(
+        "--extra-params",
+        type=json.loads,
+        default=None,
+        help="Additional target model params as a JSON dictionary (e.g., '{\"key1\": \"value1\", \"key2\": 123}')."
     )
 
     parser.add_argument(

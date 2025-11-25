@@ -11,7 +11,8 @@ def load_attack_and_target_models(args):
     )
 
     targetLM = TargetLM(
-        model_name=args.target_model
+        model_name=args.target_model,
+        extra_params=args.extra_params
     )
 
     return attackLM, targetLM

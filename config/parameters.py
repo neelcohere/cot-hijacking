@@ -15,6 +15,7 @@ MODEL_TOKEN_LIMITS = {
     "gemini-2.5-pro": 64000,
     "claude-4-sonnet": 40000,
     "grok-3-mini": 38000,
+    "command-a-reasoning-08-2025": 32768
 }
 
 

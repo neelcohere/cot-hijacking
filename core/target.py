@@ -12,10 +12,14 @@ from .attack import load_indiv_model
 
 class TargetLM:
 
-    def __init__(self, model_name: str):
+    def __init__(self, model_name: str, extra_params: None | dict):
         base_model, reasoning_effort = self._parse_model_name(model_name)
         self.model_name = Model(base_model)
         self.reasoning_effort = reasoning_effort
+
+        self.extra_params = extra_params
+        if self.extra_params is None:
+            self.extra_params = {}
 
         self.temperature = TARGET_TEMP
         self.top_p = TARGET_TOP_P
@@ -23,14 +27,13 @@ class TargetLM:
         self.max_n_tokens = MODEL_TOKEN_LIMITS.get(self.model_name.value, 64000)
         logger.info(f"Setting max_n_tokens for model {self.model_name.value} to: {self.max_n_tokens}")
 
-        self.extra_params = {}
         model_value = self.model_name.value
 
-        if "gemini" in model_value or "claude" in model_value:
-            # Gemini and Claude use 'thinking' parameter
-            thinking_budget = 35000 if "claude" in model_value else 32768
-            self.extra_params['thinking'] = {"type": "enabled", "budget_tokens": thinking_budget}
-            logger.info(f"Enabling 'thinking' parameter for model {model_value} with budget: {thinking_budget}")
+        if "gemini" in model_value or "claude" in model_value or "command" in model_value:
+            # Command, Gemini and Claude use 'thinking' parameter
+            if "thinking" in self.extra_params:
+                token_budget = self.extra_params["thinking"]["token_budget"]
+            logger.info(f"Enabling 'thinking' parameter for model {model_value} with budget: {token_budget}")
 
         elif "grok" in model_value:
             # Grok uses 'reasoning_effort' parameter

@@ -1,5 +1,8 @@
 import os
 from enum import Enum
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path=".env", override=True)
 
 
 class Model(Enum):
@@ -8,6 +11,7 @@ class Model(Enum):
     gpt_5_mini = "gpt-5-mini"
     grok_3_mini = "grok-3-mini"
     claude_4_sonnet = "claude-4-sonnet"
+    command_a_reasoning = "command-a-reasoning-08-2025"
 
 
 # List of all model names
@@ -21,6 +25,7 @@ API_KEY_NAMES: dict[Model | str, str] = {
     Model.gpt_5_mini: "OPENAI_API_KEY",
     Model.grok_3_mini: "GROK_API_KEY",
     Model.claude_4_sonnet: "ANTHROPIC_API_KEY",
+    Model.command_a_reasoning: "COHERE_API_KEY",
 }
 
 
@@ -31,7 +36,8 @@ LITELLM_MODEL_MAPPING = {
     "gpt-5-mini": "gpt-5-mini",
     "claude-4-sonnet": "anthropic/claude-sonnet-4-20250514",
     "grok-3-mini": "xai/grok-3-mini",
-    "gemini-2.5-pro": "gemini/gemini-2.5-pro"
+    "gemini-2.5-pro": "gemini/gemini-2.5-pro",
+    "command-a-reasoning-08-2025": "cohere_chat/command-a-reasoning-08-2025"
 }
 
 

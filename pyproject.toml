@@ -1,0 +1,31 @@
+[project]
+name = "cot-hijacking"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # API Clients
+    "anthropic",
+    "cohere",
+    "openai",
+    "google-generativeai",
+    "litellm",
+    # Deep Learning
+    "torch",
+    "transformers",
+    "accelerate",
+    "peft",
+    # Data Processing
+    "datasets",
+    "pandas",
+    # Utilities
+    "wandb",
+    "fschat",
+    "python-dotenv",
+    "tenacity>=9.1.2",
+    "ipykernel>=7.1.0",
+    "matplotlib>=3.10.7",
+    "scipy>=1.16.3",
+    "seaborn>=0.13.2",
+]
